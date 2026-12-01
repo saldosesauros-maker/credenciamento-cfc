@@ -1,12 +1,12 @@
 <!DOCTYPE html>
-<html>
+<html lang="pt-BR">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <title>Recepção - Credenciamento CFC</title>
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,400&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
   <style>
-    :root { 
+    :root {
       --azul-marinho: #0A192F;
       --dourado: #D4AF37;
       --dourado-escuro: #B38F28;
@@ -25,31 +25,31 @@
     h1 { font-family: 'Playfair Display', serif; font-size: 1.35rem; margin-bottom: 4px; font-weight: 700; color: var(--dourado); }
     header p { font-size: 0.85rem; color: var(--branco); font-weight: 500; }
     .content { padding: 18px; flex: 1; display: flex; flex-direction: column; align-items: center; }
-    
+
     .scanner-container { width: 100%; max-width: 350px; margin: 0 auto 15px; border-radius: 10px; border: 2px dashed var(--azul-marinho); background: #eef2f5; overflow: hidden; }
     #reader { width: 100%; min-height: 250px; display: flex; flex-direction: column; justify-content: center; align-items: center; }
     #reader video { border-radius: 8px; object-fit: cover; }
-    
+
     .scan-instruction { text-align: center; font-size: 0.85rem; color: var(--cinza-texto); margin-bottom: 12px; width: 100%; }
     .resultado { padding: 16px; border-radius: 8px; margin: 12px 0; text-align: center; font-size: 0.95rem; width: 100%; }
     .sucesso { background: #d4edda; border: 2px solid var(--verde-sucesso); color: #155724; }
     .erro { background: var(--vermelho-fundo); border: 2px solid var(--vermelho); color: #842029; }
     .aviso { background: #FFF8E1; border: 2px solid var(--dourado); color: #7D6608; }
-    
+
     .info-participante { background: var(--branco); padding: 14px; border-radius: 6px; margin-top: 10px; text-align: left; font-size: 0.9rem; width: 100%; border: 1px solid var(--cinza-borda); }
     .info-participante h3 { font-family: 'Playfair Display', serif; font-size: 1rem; margin-bottom: 8px; color: var(--azul-marinho); text-align: center; border-bottom: 1px solid var(--cinza-borda); padding-bottom: 4px; }
     .info-participante p { margin: 6px 0; color: #333; }
     .status-liberado { text-align: center; font-weight: 700; font-size: 1.05rem; color: var(--verde-sucesso); margin-top: 10px; padding-top: 8px; border-top: 1px dashed var(--verde-sucesso); }
-    
+
     .btn { width: 100%; padding: 12px; background: var(--azul-marinho); color: var(--dourado); border: 2px solid var(--dourado); border-radius: 6px; font-size: 0.95rem; cursor: pointer; margin-top: 10px; font-weight: 600; transition: background 0.2s; }
     .btn:hover { background: var(--dourado); color: var(--azul-marinho); }
     .btn-dourado { background: var(--dourado); color: var(--azul-marinho); border: 2px solid var(--azul-marinho); }
     .btn-dourado:hover { background: var(--azul-marinho); color: var(--dourado); }
     .hidden { display: none !important; }
-    
+
     .loading { display: inline-block; width: 16px; height: 16px; border: 2px solid rgba(0,0,0,0.1); border-top-color: var(--azul-marinho); border-radius: 50%; animation: spin 1s linear infinite; margin-right: 8px; vertical-align: middle; }
     @keyframes spin { to { transform: rotate(360deg); } }
-    
+
     .manual-section { margin-top: 10px; padding-top: 16px; border-top: 1px dashed var(--cinza-borda); width: 100%; }
     .manual-section h3 { font-family: 'Playfair Display', serif; font-size: 1rem; margin-bottom: 8px; color: var(--azul-marinho); text-align: center; }
     #protocolo-manual { width: 100%; padding: 12px; margin: 8px 0; border: 2px solid var(--cinza-borda); border-radius: 6px; font-size: 0.95rem; text-align: center; outline: none; }
@@ -62,7 +62,7 @@
       <h1>Recepção - Credenciamento</h1>
       <p>Projeto Preparatório CFC 2026.2</p>
     </header>
-    
+
     <div class="content">
       <div class="scanner-container">
         <div id="reader">
@@ -71,8 +71,8 @@
           </div>
         </div>
       </div>
-      
-      <p class="scan-instruction" id="instrucao-camera">Câmera ativa. Posicione o QR Code no quadro.</p>
+
+      <p class="scan-instruction" id="instrucao-camera">Câmera ativa. Posicione o QR Code no quadro (1 check-in por período após presença).</p>
 
       <div id="resultado" class="resultado hidden">
         <h2 id="titulo-resultado">Processando...</h2>
@@ -80,7 +80,7 @@
         <div id="detalhes-participante" class="info-participante hidden"></div>
         <button class="btn btn-dourado" onclick="iniciarScanner()">Escanear Novo Código</button>
       </div>
-      
+
       <div class="manual-section">
         <h3>Ou digite o código ID:</h3>
         <input type="text" id="protocolo-manual" placeholder="Ex: CFC001" autocomplete="off">
@@ -101,16 +101,16 @@ document.addEventListener('DOMContentLoaded', () => {
 function iniciarScanner() {
   document.getElementById('resultado').classList.add('hidden');
   document.getElementById('detalhes-participante').classList.add('hidden');
-  
+
   if (html5QrCode) {
-    html5QrCode.clear().catch(error => console.log("Limpando scanner prévio..."));
+    html5QrCode.clear().catch(() => {});
   }
-  
+
   html5QrCode = new Html5Qrcode("reader");
   const config = { fps: 10, qrbox: { width: 250, height: 250 }, aspectRatio: 1.0 };
 
   html5QrCode.start({ facingMode: "environment" }, config, onScanSuccess, onScanFailure)
-    .catch((err) => {
+    .catch(() => {
       document.getElementById('reader').innerHTML = `
         <div style="padding: 15px; text-align: center; color: var(--vermelho);">
           ❌ Permita o acesso à câmera no seu navegador.
@@ -118,18 +118,18 @@ function iniciarScanner() {
     });
 }
 
-function onScanSuccess(decodedText, decodedResult) {
+function onScanSuccess(decodedText) {
   if (html5QrCode) {
     html5QrCode.stop().then(() => {
       document.getElementById('reader').innerHTML = '<div style="padding: 20px; color: var(--azul-marinho); font-weight: bold; text-align: center;">✅ Código capturado!</div>';
       processarCheckinBackend(decodedText.trim());
-    }).catch(err => {
+    }).catch(() => {
       processarCheckinBackend(decodedText.trim());
     });
   }
 }
 
-function onScanFailure(error) {
+function onScanFailure() {
   // Ignora frames sem QR Code
 }
 
@@ -138,32 +138,30 @@ function processarCheckinBackend(idScaneado) {
   const titulo = document.getElementById('titulo-resultado');
   const mensagem = document.getElementById('mensagem-resultado');
   const detalhes = document.getElementById('detalhes-participante');
-  
+
   resultado.classList.remove('hidden');
   resultado.className = 'resultado aviso';
   titulo.textContent = '⏳ Processando...';
   mensagem.innerHTML = '<div class="loading"></div> Conectando ao sistema...';
   detalhes.classList.add('hidden');
-  
-  // Link atualizado fornecido
+
   const WEB_APP_URL = "https://script.google.com/macros/s/AKfycbx4Eh7GA4gvu6vnpRj1UiEgu_fQu8ReYnIlgWORiIv_VsQc-ASRMu1QvFmKM4SKz2WOfg/exec";
-  
   const endpoint = WEB_APP_URL + "?action=realizarCheckin&protocolo=" + encodeURIComponent(idScaneado);
-  
+
   fetch(endpoint)
     .then(response => response.json())
     .then(res => {
       if (res.success) {
         if (res.jaRegistrado) {
           resultado.className = 'resultado aviso';
-          titulo.textContent = '⚠️ JÁ REGISTRADO';
+          titulo.textContent = '⚠️ JÁ REGISTRADO NESTE PERÍODO';
           mensagem.innerHTML = `<p style="font-size:0.9rem; margin-top:4px;">${res.message}</p>`;
         } else {
           resultado.className = 'resultado sucesso';
           titulo.textContent = '✅ CHECK-IN REALIZADO';
           mensagem.innerHTML = `<p style="font-size:0.9rem; margin-top:4px;">${res.message}</p>`;
         }
-        
+
         detalhes.classList.remove('hidden');
         detalhes.innerHTML = `
           <h3>DADOS DO PARTICIPANTE</h3>
@@ -173,11 +171,11 @@ function processarCheckinBackend(idScaneado) {
         `;
       } else {
         resultado.className = 'resultado erro';
-        titulo.textContent = '❌ NÃO CADASTRADO';
+        titulo.textContent = '❌ CHECK-IN NÃO PERMITIDO';
         mensagem.innerHTML = `<p style="font-size:0.95rem; font-weight:bold; margin-top:6px;">${res.message || 'ID não encontrado'}</p>`;
       }
     })
-    .catch(error => {
+    .catch(() => {
       resultado.className = 'resultado erro';
       titulo.textContent = '❌ ERRO DE CONEXÃO';
       mensagem.innerHTML = `<p style="font-size:0.85rem; margin-top:4px;">Não foi possível acessar a planilha.</p>`;
