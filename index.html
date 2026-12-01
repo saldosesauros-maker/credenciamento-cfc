@@ -72,7 +72,7 @@
         </div>
       </div>
 
-      <p class="scan-instruction" id="instrucao-camera">Câmera ativa. Posicione o QR Code no quadro (1 check-in por período após presença).</p>
+      <p class="scan-instruction" id="instrucao-camera">Câmera ativa. Posicione o QR Code no quadro (1 check-in por noite; presença no fim da noite).</p>
 
       <div id="resultado" class="resultado hidden">
         <h2 id="titulo-resultado">Processando...</h2>
@@ -154,7 +154,7 @@ function processarCheckinBackend(idScaneado) {
       if (res.success) {
         if (res.jaRegistrado) {
           resultado.className = 'resultado aviso';
-          titulo.textContent = '⚠️ JÁ REGISTRADO NESTE PERÍODO';
+          titulo.textContent = '⚠️ CHECK-IN JÁ REGISTRADO';
           mensagem.innerHTML = `<p style="font-size:0.9rem; margin-top:4px;">${res.message}</p>`;
         } else {
           resultado.className = 'resultado sucesso';
@@ -167,7 +167,7 @@ function processarCheckinBackend(idScaneado) {
           <h3>DADOS DO PARTICIPANTE</h3>
           <p><strong>Nome:</strong> ${res.nome}</p>
           <p><strong>Modalidade:</strong> ${res.tipoVaga}</p>
-          ${!res.jaRegistrado ? '<div class="status-liberado">LIBERE A ENTRADA</div>' : ''}
+          ${!res.jaRegistrado ? '<div class="status-liberado">CHECK-IN CONFIRMADO</div>' : ''}
         `;
       } else {
         resultado.className = 'resultado erro';
